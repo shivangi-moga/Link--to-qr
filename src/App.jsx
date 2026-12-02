@@ -1,18 +1,35 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import QRcode from "qrcode";
+import "./app.css";
 
 function App() {
-  const [count, setCount] = useState(0)
 
-  return (
-    <>
-   
-      <section id="spacer"></section>
-    </>
-  )
-}
+    const [link, setLink] = useState("");
+    const [qr, setQr] = useState("");
 
-export default App
+function generateqrcode(){
+
+        if(link.trim() === ""){
+            alert("Please enter a valid Link");
+            return;
+
+        }
+
+        QRcode.toDataURL(link).then((image) => {
+
+            setQr(image);
+        });
+
+
+    }
+
+ 
+    return(
+
+        <h1>Link to QR Code</h1>
+
+    );
+
+};
+
+export default App;
