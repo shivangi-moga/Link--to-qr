@@ -20,14 +20,24 @@ function generateqrcode(){
             setQr(image);
         });
 
-
     }
-
  
     return(
 
-        <h1>Link to QR Code</h1>
+        <div>
 
+            <h1> Link To QRCode </h1>
+
+            <input
+                type="text"
+                placeholder="Enter your website link"
+                value={link}
+                onChange={(e) => setLink(e.target.value)}
+            />
+
+            <button onClick={generaterqrcode}> Generate QR code   </button>
+
+        </div>
     );
 
 };
