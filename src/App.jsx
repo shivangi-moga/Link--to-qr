@@ -43,12 +43,17 @@ function generateqrcode(){
                             <button onClick={generateqrcode}> Generate QR code   </button>
 
                   <div className="right">
+
+                    <div className="qr-box">
   
                          {qr && (
                             <div>
                                 <img src={qr} alt="QR Code"/>
                             </div>
                           )}
+
+                    
+                      </div>
 
                     </div>
 
