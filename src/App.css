@@ -1,17 +1,46 @@
-
-* {
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
   background: linear-gradient(
     120deg,
-    #d9d2ff,
-    #d5f5f0,
-    #f1d9ff
+    #e5e1fa,
+    #d9f3ee,
+    #f1e2fa
   );
+
   min-height: 100vh;
+  font-family: Arial, sans-serif;
 }
+
+.container{
+
+  display:flex;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  padding:50px;
+
+}
+
+.card{
+
+    width:100%;
+    max-width:500px;
+    display:flex;
+    align-items:center;
+    gap:50px;
+    padding:40px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  
+  }
+
+

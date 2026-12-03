@@ -1,6 +1,6 @@
 import { useState } from "react";
 import QRcode from "qrcode";
-import "./app.css";
+import "./App.css";
 
 function App() {
 
@@ -24,9 +24,14 @@ function generateqrcode(){
  
     return(
 
-        <div>
+     <div className="container">
+
+        <div className="card">
+
+        
 
             <h1> Link To QRCode </h1>
+            <p> "Generate, customize, and download your QR codes with just one click." </p>
 
             <input
                 type="text"
@@ -45,6 +50,8 @@ function generateqrcode(){
             )}
 
         </div>
+
+      </div>
     );
 
 };
