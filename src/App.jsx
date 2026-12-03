@@ -35,7 +35,14 @@ function generateqrcode(){
                 onChange={(e) => setLink(e.target.value)}
             />
 
-            <button onClick={generaterqrcode}> Generate QR code   </button>
+            <button onClick={generateqrcode}> Generate QR code   </button>
+
+            {qr && (
+
+                <div>
+                    <img src={qr} alt="QR Code"/>
+                </div>
+            )}
 
         </div>
     );
