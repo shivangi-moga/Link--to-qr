@@ -28,28 +28,36 @@ function generateqrcode(){
 
         <div className="card">
 
-        
+            <div className="left">
 
-            <h1> Link To QRCode </h1>
-            <p> "Generate, customize, and download your QR codes with just one click." </p>
+                  <h1> Link To QRCode </h1>
+                     <p> "Generate, customize, and download your QR codes with just one click." </p>
+ 
+                        <input
+                            type="text"
+                            placeholder="Enter your website link"
+                            value={link}
+                            onChange={(e) => setLink(e.target.value)}
+                         />
 
-            <input
-                type="text"
-                placeholder="Enter your website link"
-                value={link}
-                onChange={(e) => setLink(e.target.value)}
-            />
+                            <button onClick={generateqrcode}> Generate QR code   </button>
 
-            <button onClick={generateqrcode}> Generate QR code   </button>
+                  <div className="right">
+  
+                         {qr && (
+                            <div>
+                                <img src={qr} alt="QR Code"/>
+                            </div>
+                          )}
 
-            {qr && (
+                    </div>
 
-                <div>
-                    <img src={qr} alt="QR Code"/>
-                </div>
-            )}
 
-        </div>
+               </div>
+
+
+          </div>
+
 
       </div>
     );
