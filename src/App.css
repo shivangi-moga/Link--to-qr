@@ -99,6 +99,18 @@ h1{
   color:#34394b;
 }
 
+.qr-box img {
+  width: 230px;
+  max-width: 100%;
+  padding: 12px;
+  background: white;
+  border-radius: 15px;
+}
+
+.qr-box p {
+  color: #777;
+}
+
 
 
 
