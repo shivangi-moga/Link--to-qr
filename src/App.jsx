@@ -1,6 +1,8 @@
 import { useState } from "react";
 import QRcode from "qrcode";
 import "./App.css";
+import Navbar from "./Component/Navbar";
+
 
 function App() {
 
@@ -23,6 +25,10 @@ function generateqrcode(){
     }
  
     return(
+
+    <>
+
+    <Navbar />
 
      <div className="container">
 
@@ -65,6 +71,8 @@ function generateqrcode(){
              </div>
 
       </div>
+
+    </>
     );
 
 };

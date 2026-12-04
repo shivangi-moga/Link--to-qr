@@ -1,0 +1,22 @@
+.logo{
+
+    display: flex;
+    align-items:center;
+    gap: 10px;
+    
+}
+
+.logo img{
+
+    width:100px;
+    height:100px;
+    padding:10px;
+
+}
+
+.logo h2 {
+
+
+    color:white;
+    font-size:15px;
+}
