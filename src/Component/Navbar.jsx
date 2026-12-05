@@ -1,72 +1,68 @@
-import { useState } from "react";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPalette } from "@fortawesome/free-solid-svg-icons";
 import "./Navbar.css";
 
-function Navbar(){
+function Navbar({ theme, setTheme }){
 
-    const [theam,setTheam] = useState("light");
 
-    return(
+    return (
+        <div>
 
-            <div>
+            <nav>
 
-                <nav>
-
-  
-                 <div className="logo">
+                <div className="logo">
 
                     <img src="/Logo.png" alt="QR Studio Logo" />
 
-                           <h1> QR Code Generator </h1>
+                    <h1>QR Code Generator</h1>
 
-                             <p> Create. Customize. Connect.
-                                    Generate stylish QR codes instantly and share your links with just one scan.   
-                             </p>
-               
-                 </div>
+                    <p>
+                        Create. Customize. Connect.
+                        Generate stylish QR codes instantly and share your links with just one scan.
+                    </p>
+
+                </div>
+
+                <div className="theme-box">
+
+                    <div className="theme-label">
+                        <FontAwesomeIcon icon={faPalette} />
+                        Theme:
+                    </div>
 
 
-                        <div className="theam-box">
-                             <FontAwesomeIcon icon={faPalette} />
-                               Theme:
-                        </div>
+                    {["Aurora", "Midnight", "Lavender"].map((item) => (
 
-                        {["Aurora", "Midnight", " Lavender"].map((item) => (
+                            <button
+                               key={item}
+                                className={`theme-btn ${theme === item ? "active" : ""}`}
+                                  onClick={() => setTheme(item)}
+                             >
+                               {item === "Aurora" && "🔵"}
+                               {item === "Midnight" && "⚫"}
+                               {item === "Lavender" && "🟣"}
 
-
-                            <button key={item}
-                                className={`theam-btn ${theam === item ? "active" : ""}`}
-                                onClick={() => setTheam(item)}
-                            >
-
-                                {item === "Aurora" && "Aurora"}
-                                {item === "Midnight" && "Midnight"}
-                                {item === "Lavender" && "Lavender"}
-                                {item}
+                               {item}
 
                             </button>
-                            
-                        )
-                    
-                        ) } 
 
+                             ))}
 
-                    <button
-                        className="reset-btn"
-                        onClick={() => setTheme("Aurora")}
-                        title="Reset Theme"
-                    >
-                        ↶
-                    </button>
+                                 <button
+                                      className="reset-btn"
+                                        onClick={() => setTheme("Aurora")}
+                                                  title="Reset Theme"
+                                >
+                                          ↶
+                                        </button>
 
+                </div>
 
-                </nav>
+            </nav>
 
-            </div>
-
+        </div>
     );
-
-};
+}
 
 export default Navbar;

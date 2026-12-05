@@ -1,22 +1,136 @@
-.logo{
 
+nav {
+    width: 100%;
+    padding: 15px 30px;
     display: flex;
-    align-items:center;
+    justify-content: space-between;
+    align-items: center;
+    background:white;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
     gap: 10px;
-    
 }
 
-.logo img{
-
-    width:100px;
-    height:100px;
-    padding:10px;
-
+.logo img {
+    width: 80px;
+    height: 80px;
+    padding: 5px;
+    object-fit: contain;
 }
 
-.logo h2 {
+.logo h1 {
+    color: black;
+    font-size: 22px;
+}
 
+.logo p {
+    color: black;
+    font-size: 13px;
+    max-width: 350px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
 
-    color:white;
-    font-size:15px;
+/* Theme Box */
+
+.theme-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 16px;
+}
+
+.theme-label svg {
+    color: #a78bfa;
+    font-size: 20px;
+}
+
+/* Theme Buttons */
+
+.theme-btn {
+    padding: 9px 14px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #222;
+    color: white;
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    background: #444;
+}
+
+.theme-btn.active {
+    border: 2px solid #a78bfa;
+    background: #333;
+    color: white;
+}
+
+/* Reset Button */
+
+.reset-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.reset-btn:hover {
+    background: #a78bfa;
+    color: white;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .theme-box {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .logo h1 {
+        font-size: 18px;
+    }
+
+    .logo p {
+        font-size: 11px;
+    }
+
+    .theme-box {
+        gap: 8px;
+    }
+
+    .theme-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
 }

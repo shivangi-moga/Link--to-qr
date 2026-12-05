@@ -8,6 +8,9 @@ function App() {
 
     const [link, setLink] = useState("");
     const [qr, setQr] = useState("");
+    const [theme, setTheme] = useState("Aurora");
+
+
 
 function generateqrcode(){
 
@@ -26,54 +29,60 @@ function generateqrcode(){
  
     return(
 
-    <>
+    <div className={`app ${theme.toLowerCase()}`}>
 
-    <Navbar />
+        <Navbar theme={theme} setTheme={setTheme} />
 
-     <div className="container">
+        <div className="container">
 
-        <div className="card">
+            <div className="card">
 
-            <div className="left">
+                <div className="left">
 
-                  <h1> Link To QRCode </h1>
-                     <p> "Generate, customize, and download your QR codes with just one click." </p>
- 
-                        <input
-                            type="text"
-                            placeholder="Enter your website link"
-                            value={link}
-                            onChange={(e) => setLink(e.target.value)}
-                         />
+                    <h1>Link To QRCode</h1>
 
-                            <button onClick={generateqrcode}> Generate QR code   </button>
+                    <p>
+                        Generate, customize, and download your QR codes with just one click.
+                    </p>
 
-            </div>
+                    <input
+                        type="text"
+                        placeholder="Enter your website link"
+                        value={link}
+                        onChange={(e) => setLink(e.target.value)}
+                    />
 
-                  <div className="right">
+                    <button onClick={generateqrcode}>
+                        Generate QR code
+                    </button>
+
+                </div>
+
+                <div className="right">
 
                     <div className="qr-box">
-  
-                         {qr && (
-                            <div>
-                                <img src={qr} alt="QR Code"/>
-                                  <a href={qr} download="MyQRCode.png">
-                                     <button>Download QR Code</button>
-                                  </a>
-                            </div>
-                          )}
 
-                    
-                         </div>
+                        {qr && (
+                            <div>
+                                <img src={qr} alt="QR Code" />
+
+                                <a href={qr} download="MyQRCode.png">
+                                    <button>Download QR Code</button>
+                                </a>
+                            </div>
+                        )}
 
                     </div>
 
-             </div>
+                </div>
 
-      </div>
+            </div>
 
-    </>
-    );
+        </div>
+
+    </div>
+);
+
 
 };
 
