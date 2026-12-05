@@ -1,89 +1,90 @@
-import { useState } from "react";
-import QRcode from "qrcode";
-import "./App.css";
-import Navbar from "./Component/Navbar";
 
+import { useEffect, useState } from "react";
+import QRCode from "qrcode";
+
+import InputSection from "./Component/InputSection";
+import CustomizationPanel from "./Component/CustomizationPanel";
+import QRPreview from "./Component/QRPreview";
+
+import "./App.css";
 
 function App() {
 
-    const [link, setLink] = useState("");
-    const [qr, setQr] = useState("");
-    const [theme, setTheme] = useState("Aurora");
+  const [link, setLink] = useState("https://qrstudio.design");
+  const [qrColor, setQrColor] = useState("#0F172A");
+  const [bgColor, setBgColor] = useState("#FFFFFF");
+  const [bgMode, setBgMode] = useState("Solid Color");
+  const [qrImage, setQrImage] = useState("");
 
+  useEffect(() => {
 
+    const generateQR = async () => {
 
-function generateqrcode(){
+      if (!link.trim()) {
+        setQrImage("");
+        return;
+      }
 
-        if(link.trim() === ""){
-            alert("Please enter a valid Link");
-            return;
-
-        }
-
-        QRcode.toDataURL(link).then((image) => {
-
-            setQr(image);
+      try {
+        const image = await QRCode.toDataURL(link, {
+          width: 300,
+          margin: 2,
+          color: {
+            dark: qrColor,
+            light: bgMode === "Transparent" ? "#FFFFFF00" : bgColor
+          }
         });
 
-    }
- 
-    return(
+        setQrImage(image);
 
-    <div className={`app ${theme.toLowerCase()}`}>
+      } catch (error) {
+        console.log("QR Error:", error);
+      }
+    };
 
-        <Navbar theme={theme} setTheme={setTheme} />
+    generateQR();
 
-        <div className="container">
+  }, [link, qrColor, bgColor, bgMode]);
 
-            <div className="card">
+  return (
 
-                <div className="left">
+    <div className="app-container">
 
-                    <h1>Link To QRCode</h1>
+      <main className="main-layout">
 
-                    <p>
-                        Generate, customize, and download your QR codes with just one click.
-                    </p>
+        <div className="left-section">
 
-                    <input
-                        type="text"
-                        placeholder="Enter your website link"
-                        value={link}
-                        onChange={(e) => setLink(e.target.value)}
-                    />
+          <InputSection
+            link={link}
+            setLink={setLink}
+          />
 
-                    <button onClick={generateqrcode}>
-                        Generate QR code
-                    </button>
-
-                </div>
-
-                <div className="right">
-
-                    <div className="qr-box">
-
-                        {qr && (
-                            <div>
-                                <img src={qr} alt="QR Code" />
-
-                                <a href={qr} download="MyQRCode.png">
-                                    <button>Download QR Code</button>
-                                </a>
-                            </div>
-                        )}
-
-                    </div>
-
-                </div>
-
-            </div>
+          <CustomizationPanel
+            qrColor={qrColor}
+            setQrColor={setQrColor}
+            bgColor={bgColor}
+            setBgColor={setBgColor}
+            bgMode={bgMode}
+            setBgMode={setBgMode}
+          />
 
         </div>
 
+        <div className="right-section">
+
+          <QRPreview
+            link={link}
+            qrImage={qrImage}
+            qrColor={qrColor}
+            bgColor={bgColor}
+          />
+
+        </div>
+
+      </main>
+
     </div>
-);
+  );
+}
 
-
-};
-
-export default App;   
+export default App;

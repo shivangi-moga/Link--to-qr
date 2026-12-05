@@ -1,280 +1,394 @@
 
-/* Common CSS */
-
-html,
-body,
-#root {
-    width: 100%;
-    min-height: 100%;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 * {
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    background: transparent;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg, #dedbfa, #d9f5f1, #f6f3fc);
+  color: #172033;
 }
 
-/* Main App Themes */
-
-.app {
-    min-height: 100vh;
-    transition: 0.4s ease;
+.app-container {
+  min-height: 100vh;
+  padding: 15px;
 }
 
-.app.aurora {
-    background: linear-gradient(120deg, #e5e1fa, #d9f3ee, #f1e2fa);
+.main-layout {
+  max-width: 1520px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 38px;
 }
 
-.app.midnight {
-    background: linear-gradient(120deg, #141E30, #243B55);
+.left-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 }
 
-.app.lavender {
-    background: linear-gradient(120deg, #eee7ff, #d9c9f5);
+.input-card,
+.custom-card,
+.preview-card {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 28px;
+  box-shadow: 0 12px 35px rgba(60, 70, 120, 0.06);
+  overflow: hidden;
 }
 
-/* Navbar Themes */
-
-.app.aurora nav {
-    background: #263b5e;
+.input-card {
+  padding: 30px;
 }
 
-.app.midnight nav {
-    background: #080808;
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
 }
 
-.app.lavender nav {
-    background: #594477;
+.section-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
 }
 
-/* Navbar Text */
-
-.app nav .logo h1,
-.app nav .logo p,
-.app nav .theme-label {
-    color: white;
+.section-heading h3 span {
+  background: #5143e8;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 10px;
 }
 
-/* Main Container */
-
-.container {
-    display: flex;
-    min-height: calc(100vh - 130px);
-    justify-content: center;
-    align-items: center;
-    padding: 50px;
+.section-heading small {
+  color: #64748b;
 }
 
-/* Main Card */
-
-.card {
-    width: 100%;
-    max-width: 850px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    padding: 45px;
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 25px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    transition: 0.4s ease;
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 16px;
 }
 
-/* Midnight Card */
-
-.app.midnight .card {
-    background: rgba(20, 25, 35, 0.9);
-    color: white;
+.link-icon {
+  color: #6355e9;
+  font-size: 22px;
 }
 
-.app.midnight .left h1 {
-    color: white;
+.input-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 16px;
 }
 
-.app.midnight .left p {
-    color: #cccccc;
+.input-box button {
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
 }
 
-.app.midnight input {
-    background: #252d3b;
-    color: white;
-    border-color: #505b70;
+.quick-fill {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
 }
 
-.app.midnight input::placeholder {
-    color: #aaaaaa;
+.quick-fill span {
+  color: #64748b;
 }
 
-.app.midnight .qr-box p {
-    color: #cccccc;
+.quick-fill button,
+.background-options button {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 11px 17px;
+  border-radius: 14px;
+  cursor: pointer;
+  color: #475569;
 }
 
-/* Left Section */
-
-.left {
-    flex: 1;
-    min-width: 0;
+.custom-card {
+  min-height: 380px;
 }
 
-.left h1 {
-    color: #34394b;
-    font-size: 50px;
-    line-height: 1.2;
-    margin-top: 0;
-    margin-bottom: 30px;
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 8px;
 }
 
-.left p {
-    margin-bottom: 20px;
-    color: #333;
-    line-height: 1.4;
-    font-size: 20px;
+.tabs button {
+  border: none;
+  background: transparent;
+  padding: 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #475569;
 }
 
-/* Input */
-
-input {
-    width: 100%;
-    padding: 15px;
-    font-size: 15px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    outline: none;
-    margin-bottom: 20px;
+.tabs .active-tab {
+  background: #5143e8;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 5px 12px #5143e844;
 }
 
-input:focus {
-    border-color: #6048e9;
+.custom-content {
+  padding: 25px 30px;
 }
 
-/* Generate Button */
-
-.left button {
-    width: 100%;
-    padding: 15px;
-    background: linear-gradient(90deg, #5145e5, #8535e8);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+.color-section {
+  padding: 10px 0 25px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.left button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(96, 72, 233, 0.25);
+.color-section:last-child {
+  border: none;
+  padding-top: 25px;
 }
 
-/* Right Section */
-
-.right {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.color-section h3 {
+  font-size: 17px;
+  margin-bottom: 20px;
 }
 
-.qr-box {
-    width: 100%;
-    min-height: 250px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+.color-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
 }
 
-.qr-box img {
-    width: 230px;
-    max-width: 100%;
-    height: auto;
-    padding: 10px;
-    background: white;
-    border-radius: 15px;
+.color-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.qr-box p {
-    color: #777;
-    text-align: center;
-    margin-top: 15px;
+.color-circle {
+  width: 45px;
+  height: 45px;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  cursor: pointer;
 }
 
-/* Download Button */
-
-a {
-    text-decoration: none;
+.color-circle.selected {
+  outline: 3px solid #5143e8;
+  outline-offset: 3px;
 }
 
-.qr-box button {
-    margin-top: 15px;
-    padding: 12px 20px;
-    background: #556B45;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
+.color-options input[type="color"] {
+  width: 125px;
+  height: 43px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 5px;
+  cursor: pointer;
+  background: white;
 }
 
-/* Responsive Design */
+.background-options {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 18px;
+}
 
-@media (max-width: 768px) {
+.background-options .active-mode {
+  background: #5143e8;
+  color: white;
+}
 
-    .container {
-        padding: 25px;
-    }
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 725px;
+}
 
-    .card {
-        flex-direction: column;
-        padding: 30px;
-        gap: 25px;
-    }
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 26px;
+  border-bottom: 1px solid #e2e8f0;
+}
 
-    .left,
-    .right {
-        width: 100%;
-    }
+.preview-header h3 {
+  font-size: 15px;
+  color: #475569;
+}
 
-    .left h1 {
-        font-size: 36px;
-    }
+.live-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #5ac9a7;
+  border-radius: 50%;
+  margin-right: 8px;
+}
 
-    .left p {
-        font-size: 17px;
-    }
+.ready-badge {
+  background: #d8f5eb;
+  color: #15966f;
+  border: 1px solid #a8e8d2;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.preview-area {
+  flex: 1;
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 35px 15px;
+  background-color: #fafcff;
+  background-image: radial-gradient(#cbd5e1 1.3px, transparent 1.3px);
+  background-size: 25px 25px;
+}
+
+.qr-image-box {
+  background: white;
+  padding: 22px;
+  border-radius: 30px;
+  box-shadow: 0 15px 35px #0f172a20;
+}
+
+.qr-image-box img {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+}
+
+.qr-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 10px 18px;
+  border-radius: 25px;
+  background: white;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.download-section {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.download-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.download-buttons button,
+.copy-button {
+  padding: 18px 12px;
+  border: none;
+  border-radius: 17px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.png-button {
+  color: white;
+  background: linear-gradient(110deg, #5143e8, #8537e8);
+}
+
+.svg-button {
+  color: white;
+  background: #10182d;
+}
+
+.copy-button {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-card {
+    min-height: 650px;
+  }
 }
 
 @media (max-width: 480px) {
+  .app-container {
+    padding: 10px;
+  }
 
-    .container {
-        padding: 15px;
-    }
+  .input-card {
+    padding: 18px;
+  }
 
-    .card {
-        padding: 22px;
-        border-radius: 18px;
-    }
+  .section-heading h3 {
+    font-size: 14px;
+  }
 
-    .left h1 {
-        font-size: 29px;
-        margin-bottom: 20px;
-    }
+  .custom-content {
+    padding: 18px;
+  }
 
-    .left p {
-        font-size: 15px;
-    }
+  .tabs {
+    flex-wrap: wrap;
+  }
 
-    .qr-box img {
-        width: 200px;
-    }
+  .tabs button {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .color-options {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .background-options {
+    justify-content: flex-start;
+  }
+
+  .download-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-image-box img {
+    width: 240px;
+  }
+
+  .preview-header {
+    padding: 18px;
+  }
 }
