@@ -18,7 +18,7 @@ function App() {
   const [bgColor, setBgColor] = useState("#FFFFFF");
   const [bgMode, setBgMode] = useState("Solid Color");
   const [qrImage, setQrImage] = useState("");
-  const [theme, setTheme] = useState("Aurora");
+  const [theme, setTheme] = useState("Dark");
 
   useEffect(() => {
 
@@ -53,8 +53,7 @@ function App() {
   return (
 
 
-    <div className="app-container">
-
+    <div className={`app-container ${theme.toLowerCase()}`}>
   <Navbar
     theme={theme}
     setTheme={setTheme}

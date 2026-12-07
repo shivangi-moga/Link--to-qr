@@ -7,21 +7,199 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: linear-gradient(120deg, #dedbfa, #d9f5f1, #f6f3fc);
-  color: #172033;
 }
 
 .app-container {
   min-height: 100vh;
   padding: 15px;
+  transition: 0.3s ease;
 }
+
+/* DARK THEME */
+
+.app-container.dark {
+  background: linear-gradient(120deg, #0f172a, #172554, #1e293b);
+  color: #ffffff;
+}
+
+.app-container.dark .input-card,
+.app-container.dark .custom-card,
+.app-container.dark .preview-card {
+  background: #1e293b;
+  color: #ffffff;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.app-container.dark .section-heading h3,
+.app-container.dark .color-section h3 {
+  color: #ffffff;
+}
+
+.app-container.dark .section-heading small,
+.app-container.dark .preview-header h3,
+.app-container.dark .quick-fill span {
+  color: #cbd5e1;
+}
+
+.app-container.dark .input-box {
+  background: #0f172a;
+  border-color: #475569;
+}
+
+.app-container.dark .input-box input {
+  background: transparent;
+  color: white;
+}
+
+.app-container.dark .input-box input::placeholder {
+  color: #94a3b8;
+}
+
+.app-container.dark .tabs {
+  border-color: #475569;
+}
+
+.app-container.dark .tabs button {
+  color: #cbd5e1;
+}
+
+.app-container.dark .tabs .active-tab {
+  background: #5143e8;
+  color: white;
+}
+
+.app-container.dark .color-section {
+  border-color: #475569;
+}
+
+.app-container.dark .quick-fill button,
+.app-container.dark .background-options button {
+  background: #334155;
+  border-color: #475569;
+  color: white;
+}
+
+.app-container.dark .background-options .active-mode {
+  background: #5143e8;
+  color: white;
+}
+
+.app-container.dark .preview-header {
+  border-color: #475569;
+}
+
+.app-container.dark .preview-area {
+  background-color: #0f172a;
+  background-image: radial-gradient(#475569 1.3px, transparent 1.3px);
+}
+
+.app-container.dark .qr-link {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.app-container.dark .copy-button {
+  background: #334155;
+  color: white;
+  border: 1px solid #475569;
+}
+
+.app-container.dark .ready-badge {
+  background: #064e3b;
+  color: #6ee7b7;
+  border-color: #047857;
+}
+
+/* LIGHT THEME */
+
+.app-container.light {
+  background: linear-gradient(120deg, #dedbfa, #d9f5f1, #f6f3fc);
+  color: #172033;
+}
+
+.app-container.light .input-card,
+.app-container.light .custom-card,
+.app-container.light .preview-card {
+  background: rgba(255, 255, 255, 0.88);
+  color: #172033;
+  box-shadow: 0 12px 35px rgba(60, 70, 120, 0.06);
+}
+
+.app-container.light .section-heading h3,
+.app-container.light .color-section h3 {
+  color: #172033;
+}
+
+.app-container.light .section-heading small {
+  color: #64748b;
+}
+
+.app-container.light .input-box {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.app-container.light .input-box input {
+  background: transparent;
+  color: #172033;
+}
+
+.app-container.light .tabs {
+  border-color: #e2e8f0;
+}
+
+.app-container.light .tabs button {
+  color: #475569;
+}
+
+.app-container.light .tabs .active-tab {
+  background: #5143e8;
+  color: white;
+}
+
+.app-container.light .quick-fill button,
+.app-container.light .background-options button {
+  color: #475569;
+}
+
+.app-container.light .preview-header {
+  border-color: #e2e8f0;
+}
+
+.app-container.light .preview-header h3 {
+  color: #475569;
+}
+
+.app-container.light .preview-area {
+  background-color: #fafcff;
+  background-image: radial-gradient(#cbd5e1 1.3px, transparent 1.3px);
+}
+
+.app-container.light .qr-link {
+  background: white;
+  color: #64748b;
+}
+
+.app-container.light .copy-button {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.app-container.light .ready-badge {
+  background: #d8f5eb;
+  color: #15966f;
+  border: 1px solid #a8e8d2;
+}
+
+/* MAIN LAYOUT */
 
 .main-layout {
   max-width: 1520px;
   margin: auto;
   display: grid;
   grid-template-columns: 1.45fr 1fr;
-  gap: 38px;
+  gap: 25px;
 }
 
 .left-section {
@@ -30,18 +208,21 @@ body {
   gap: 30px;
 }
 
+/* CARDS */
+
 .input-card,
 .custom-card,
 .preview-card {
-  background: rgba(255, 255, 255, 0.78);
   border-radius: 28px;
-  box-shadow: 0 12px 35px rgba(60, 70, 120, 0.06);
   overflow: hidden;
+  transition: 0.3s ease;
 }
 
 .input-card {
   padding: 30px;
 }
+
+/* SECTION HEADING */
 
 .section-heading {
   display: flex;
@@ -64,15 +245,12 @@ body {
   border-radius: 10px;
 }
 
-.section-heading small {
-  color: #64748b;
-}
+/* INPUT SECTION */
 
 .input-box {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: white;
   border: 1px solid #e2e8f0;
   border-radius: 18px;
   padding: 16px;
@@ -97,6 +275,8 @@ body {
   cursor: pointer;
 }
 
+/* QUICK FILL */
+
 .quick-fill {
   display: flex;
   align-items: center;
@@ -117,7 +297,15 @@ body {
   border-radius: 14px;
   cursor: pointer;
   color: #475569;
+  transition: 0.2s ease;
 }
+
+.quick-fill button:hover,
+.background-options button:hover {
+  border-color: #5143e8;
+}
+
+/* CUSTOMIZATION PANEL */
 
 .custom-card {
   min-height: 380px;
@@ -152,6 +340,8 @@ body {
 .custom-content {
   padding: 25px 30px;
 }
+
+/* COLOR SECTION */
 
 .color-section {
   padding: 10px 0 25px;
@@ -204,6 +394,8 @@ body {
   background: white;
 }
 
+/* BACKGROUND OPTIONS */
+
 .background-options {
   display: flex;
   justify-content: flex-end;
@@ -216,6 +408,8 @@ body {
   background: #5143e8;
   color: white;
 }
+
+/* QR PREVIEW */
 
 .preview-card {
   display: flex;
@@ -254,6 +448,8 @@ body {
   font-size: 13px;
 }
 
+/* PREVIEW AREA */
+
 .preview-area {
   flex: 1;
   min-height: 490px;
@@ -263,9 +459,6 @@ body {
   align-items: center;
   gap: 20px;
   padding: 35px 15px;
-  background-color: #fafcff;
-  background-image: radial-gradient(#cbd5e1 1.3px, transparent 1.3px);
-  background-size: 25px 25px;
 }
 
 .qr-image-box {
@@ -279,6 +472,7 @@ body {
   display: block;
   width: 300px;
   max-width: 100%;
+  height: auto;
 }
 
 .qr-link {
@@ -286,32 +480,35 @@ body {
   overflow-wrap: anywhere;
   padding: 10px 18px;
   border-radius: 25px;
-  background: white;
-  color: #64748b;
   font-size: 14px;
 }
+
+/* DOWNLOAD SECTION */
 
 .download-section {
   padding: 25px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .download-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 18px;
 }
 
 .download-buttons button,
 .copy-button {
-  padding: 18px 12px;
+  width: 100%;
+  min-height: 70px;
+  padding: 22px;
   border: none;
   border-radius: 17px;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: bold;
+  transition: 0.3s ease;
 }
 
 .png-button {
@@ -325,9 +522,15 @@ body {
 }
 
 .copy-button {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #334155;
+  border-radius: 17px;
+}
+
+/* BUTTON HOVER */
+
+.download-buttons button:hover:not(:disabled),
+.copy-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(81, 67, 232, 0.2);
 }
 
 button:disabled {
@@ -335,31 +538,36 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* RESPONSIVE DESIGN */
+
 @media (max-width: 900px) {
   .main-layout {
     grid-template-columns: 1fr;
   }
 
   .preview-card {
-    min-height: 650px;
+    min-height: 600px;
   }
 }
 
+/* MOBILE DESIGN */
+
 @media (max-width: 480px) {
+
   .app-container {
     padding: 10px;
   }
 
   .input-card {
-    padding: 18px;
+    padding: 15px;
   }
 
   .section-heading h3 {
-    font-size: 14px;
+    font-size: 17px;
   }
 
   .custom-content {
-    padding: 18px;
+    padding: 17px;
   }
 
   .tabs {
@@ -368,7 +576,13 @@ button:disabled {
 
   .tabs button {
     font-size: 12px;
-    padding: 10px;
+    padding: 7px 10px;
+  }
+
+  .quick-fill button,
+  .background-options button {
+    font-size: 11px;
+    padding: 7px 10px;
   }
 
   .color-options {
@@ -380,8 +594,27 @@ button:disabled {
     justify-content: flex-start;
   }
 
+  .download-section {
+    padding: 18px;
+  }
+
   .download-buttons {
     grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .download-buttons button {
+    min-height: 70px;
+    font-size: 18px;
+  }
+
+  .copy-button {
+    min-height: 65px;
+    font-size: 17px;
+  }
+
+  .qr-image-box {
+    padding: 15px;
   }
 
   .qr-image-box img {
@@ -390,5 +623,9 @@ button:disabled {
 
   .preview-header {
     padding: 18px;
+  }
+
+  .preview-card {
+    min-height: 600px;
   }
 }
