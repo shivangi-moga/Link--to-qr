@@ -2,6 +2,9 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 
+
+import Navbar from "./Component/Navbar";
+
 import InputSection from "./Component/InputSection";
 import CustomizationPanel from "./Component/CustomizationPanel";
 import QRPreview from "./Component/QRPreview";
@@ -15,6 +18,7 @@ function App() {
   const [bgColor, setBgColor] = useState("#FFFFFF");
   const [bgMode, setBgMode] = useState("Solid Color");
   const [qrImage, setQrImage] = useState("");
+  const [theme, setTheme] = useState("Aurora");
 
   useEffect(() => {
 
@@ -48,10 +52,15 @@ function App() {
 
   return (
 
+
     <div className="app-container">
 
-      <main className="main-layout">
+  <Navbar
+    theme={theme}
+    setTheme={setTheme}
+  />
 
+  <main className="main-layout">
         <div className="left-section">
 
           <InputSection
