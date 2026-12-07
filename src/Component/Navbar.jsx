@@ -1,9 +1,11 @@
 
 import "./Navbar.css";
 
+const themes = ["Dark" , "Light"];
+
 function Navbar({ theme, setTheme }) {
 
-    const themes = ["Aurora", "Midnight", "Sunset", "Grid"];
+   
 
     return (
         <header className="navbar">
@@ -35,7 +37,7 @@ function Navbar({ theme, setTheme }) {
             <div className="nav-right">
 
                 <div className="canvas-label">
-                    ✨ Canvas:
+                      Themes:
                 </div>
 
                 <div className="theme-options">
