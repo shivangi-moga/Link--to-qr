@@ -1,3 +1,4 @@
+import "./QRPreviwe.css";
 
 import QRCode from "qrcode";
 

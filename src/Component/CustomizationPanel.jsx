@@ -1,3 +1,4 @@
+import "./customizationPanel.css";
 
 function CustomizationPanel({
   qrColor,

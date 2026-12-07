@@ -1,4 +1,6 @@
 
+import "./InputSection.css";
+
 function InputSection({ link, setLink }) {
 
   return (
