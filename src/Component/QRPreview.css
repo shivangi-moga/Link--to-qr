@@ -1,0 +1,213 @@
+
+/* PREVIEW CARD */
+
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 725px;
+  border-radius: 28px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+/* PREVIEW HEADER */
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 26px;
+  border-bottom: 1px solid #475569;
+}
+
+.preview-header h3 {
+  font-size: 16px;
+  font-weight: bold;
+  color: #cbd5e1;
+}
+
+/* READY BADGE */
+
+.ready-badge {
+  background: #064e3b;
+  color: #6ee7b7;
+  border: 1px solid #047857;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* PREVIEW AREA */
+
+.preview-area {
+  flex: 1;
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 35px 15px;
+  background-color: #0f172a;
+  background-image: radial-gradient(
+    #475569 1.3px,
+    transparent 1.3px
+  );
+}
+
+/* QR IMAGE BOX */
+
+.qr-image-box {
+  background: white;
+  padding: 22px;
+  border-radius: 30px;
+  box-shadow: 0 15px 35px #0f172a20;
+}
+
+.qr-image-box img {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* QR LINK */
+
+.qr-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 12px 18px;
+  border-radius: 25px;
+  font-size: 14px;
+  background: #334155;
+  color: #e2e8f0;
+}
+
+/* DOWNLOAD SECTION */
+
+.download-section {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* DOWNLOAD BUTTONS */
+
+.png-button,
+.svg-button {
+  width: 100%;
+  min-height: 70px;
+  padding: 20px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+/* PNG BUTTON */
+
+.png-button {
+  color: white;
+  background: linear-gradient(
+    110deg,
+    #5143e8,
+    #8537e8
+  );
+}
+
+/* SVG BUTTON */
+
+.svg-button {
+  color: white;
+  background: #10182d;
+  border: 1px solid #475569;
+}
+
+/* BUTTON HOVER */
+
+.png-button:hover:not(:disabled),
+.svg-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(81, 67, 232, 0.3);
+}
+
+/* DISABLED BUTTON */
+
+.png-button:disabled,
+.svg-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* LIGHT THEME */
+
+.app-container.light .preview-header {
+  border-color: #e2e8f0;
+}
+
+.app-container.light .preview-header h3 {
+  color: #475569;
+}
+
+.app-container.light .preview-area {
+  background-color: #fafcff;
+  background-image: radial-gradient(
+    #cbd5e1 1.3px,
+    transparent 1.3px
+  );
+}
+
+.app-container.light .qr-link {
+  background: white;
+  color: #64748b;
+}
+
+.app-container.light .ready-badge {
+  background: #d8f5eb;
+  color: #15966f;
+  border-color: #a8e8d2;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .preview-card {
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .preview-card {
+    min-height: 600px;
+  }
+
+  .preview-header {
+    padding: 18px;
+  }
+
+  .preview-area {
+    padding: 25px 12px;
+  }
+
+  .qr-image-box {
+    padding: 15px;
+  }
+
+  .qr-image-box img {
+    width: 240px;
+  }
+
+  .download-section {
+    padding: 18px;
+  }
+
+  .png-button,
+  .svg-button {
+    min-height: 70px;
+    font-size: 18px;
+  }
+}
