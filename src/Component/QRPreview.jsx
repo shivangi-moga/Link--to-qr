@@ -1,4 +1,4 @@
-import "./QRPreviwe.css";
+import "./QRPreview.css";
 
 import QRCode from "qrcode";
 
