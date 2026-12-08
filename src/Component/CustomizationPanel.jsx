@@ -48,21 +48,21 @@ function CustomizationPanel({
           className={activeTab === "Shapes" ? "active-tab" : ""}
           onClick={() => setActiveTab("Shapes")}
         >
-          ♧ Shapes
+          Shapes
         </button>
 
         <button
           className={activeTab === "Logo" ? "active-tab" : ""}
           onClick={() => setActiveTab("Logo")}
         >
-          ▧ Logo
+          Logo
         </button>
 
         <button
           className={activeTab === "Export & FX" ? "active-tab" : ""}
           onClick={() => setActiveTab("Export & FX")}
         >
-          ☷ Export & FX
+          Frames
         </button>
 
       </div>
@@ -167,7 +167,7 @@ function CustomizationPanel({
           </div>
         )}
 
-        {activeTab === "Export & FX" && (
+        {activeTab === "Frames" && (
           <div className="color-section">
             <h3>Export & Effects</h3>
             <p>Export and effects settings will appear here.</p>
