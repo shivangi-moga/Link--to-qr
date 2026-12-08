@@ -151,8 +151,6 @@
     background: #cbd5e1;
 }
 
-/* RESET BUTTON */
-
 .reset-btn {
     width: 40px;
     height: 40px;
@@ -195,7 +193,7 @@
         padding: 12px;
         gap: 12px;
     }
-
+    
     .nav-left {
         width: 100%;
         gap: 10px;
