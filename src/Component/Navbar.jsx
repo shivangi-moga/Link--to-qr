@@ -45,6 +45,7 @@ function Navbar({ theme, setTheme }) {
                     {themes.map((item) => (
 
                         <button
+                        
                             key={item}
                             className={`theme-btn ${theme === item ? "active" : ""}`}
                             onClick={() => setTheme(item)}

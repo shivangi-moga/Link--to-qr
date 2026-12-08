@@ -41,18 +41,6 @@ function InputSection({ link, setLink }) {
           ◎ Website
         </button>
 
-        <button onClick={() => setLink("upi://pay?pa=example@upi")}>
-          ₹ UPI Pay
-        </button>
-
-        <button onClick={() => setLink("https://instagram.com")}>
-          Instagram
-        </button>
-
-        <button onClick={() => setLink("WIFI:T:WPA;S:MyWiFi;P:12345678;;")}>
-          ᯤ Wi-Fi
-        </button>
-
       </div>
 
     </div>

@@ -1,3 +1,5 @@
+
+import { useState } from "react";
 import "./customizationPanel.css";
 
 function CustomizationPanel({
@@ -8,6 +10,8 @@ function CustomizationPanel({
   bgMode,
   setBgMode
 }) {
+
+  const [activeTab, setActiveTab] = useState("Colors & BG");
 
   const qrColors = [
     "#0F172A",
@@ -33,92 +37,142 @@ function CustomizationPanel({
 
       <div className="tabs">
 
-        <button className="active-tab">◉ Colors & BG</button>
-        <button>♧ Shapes</button>
-        <button>▧ Logo</button>
-        <button>☷ Export & FX</button>
+        <button
+          className={activeTab === "Colors & BG" ? "active-tab" : ""}
+          onClick={() => setActiveTab("Colors & BG")}
+        >
+          ◉ Colors & BG
+        </button>
+
+        <button
+          className={activeTab === "Shapes" ? "active-tab" : ""}
+          onClick={() => setActiveTab("Shapes")}
+        >
+          ♧ Shapes
+        </button>
+
+        <button
+          className={activeTab === "Logo" ? "active-tab" : ""}
+          onClick={() => setActiveTab("Logo")}
+        >
+          ▧ Logo
+        </button>
+
+        <button
+          className={activeTab === "Export & FX" ? "active-tab" : ""}
+          onClick={() => setActiveTab("Export & FX")}
+        >
+          ☷ Export & FX
+        </button>
 
       </div>
 
       <div className="custom-content">
 
-        <div className="color-section">
+        {activeTab === "Colors & BG" && (
 
-          <h3>QR Dots Color & Gradient</h3>
+          <>
+            <div className="color-section">
 
-          <div className="color-options">
+              <h3>QR Dots Color & Gradient</h3>
 
-            <div className="color-list">
+              <div className="color-options">
 
-              {qrColors.map((color) => (
+                <div className="color-list">
 
-                <button
-                  key={color}
-                  className={`color-circle ${qrColor === color ? "selected" : ""}`}
-                  style={{ backgroundColor: color }}
-                  onClick={() => setQrColor(color)}
+                  {qrColors.map((color) => (
+
+                    <button
+                      key={color}
+                      className={`color-circle ${qrColor === color ? "selected" : ""}`}
+                      style={{ backgroundColor: color }}
+                      onClick={() => setQrColor(color)}
+                    />
+
+                  ))}
+
+                </div>
+
+                <input
+                  type="color"
+                  value={qrColor}
+                  onChange={(e) => setQrColor(e.target.value)}
                 />
 
-              ))}
+              </div>
 
             </div>
 
-            <input
-              type="color"
-              value={qrColor}
-              onChange={(e) => setQrColor(e.target.value)}
-            />
+            <div className="color-section">
 
-          </div>
+              <h3>QR Card Background</h3>
 
-        </div>
+              <div className="background-options">
 
-        <div className="color-section">
+                {["Solid Color", "Gradient Card", "Transparent"].map((mode) => (
 
-          <h3>QR Card Background</h3>
+                  <button
+                    key={mode}
+                    className={bgMode === mode ? "active-mode" : ""}
+                    onClick={() => setBgMode(mode)}
+                  >
+                    {mode}
+                  </button>
 
-          <div className="background-options">
+                ))}
 
-            {["Solid Color", "Gradient Card", "Transparent"].map((mode) => (
+              </div>
 
-              <button
-                key={mode}
-                className={bgMode === mode ? "active-mode" : ""}
-                onClick={() => setBgMode(mode)}
-              >
-                {mode}
-              </button>
+              <div className="color-options">
 
-            ))}
+                <div className="color-list">
 
-          </div>
+                  {bgColors.map((color) => (
 
-          <div className="color-options">
+                    <button
+                      key={color}
+                      className={`color-circle ${bgColor === color ? "selected" : ""}`}
+                      style={{ backgroundColor: color }}
+                      onClick={() => setBgColor(color)}
+                    />
 
-            <div className="color-list">
+                  ))}
 
-              {bgColors.map((color) => (
+                </div>
 
-                <button
-                  key={color}
-                  className={`color-circle ${bgColor === color ? "selected" : ""}`}
-                  style={{ backgroundColor: color }}
-                  onClick={() => setBgColor(color)}
+                <input
+                  type="color"
+                  value={bgColor}
+                  onChange={(e) => setBgColor(e.target.value)}
                 />
 
-              ))}
+              </div>
 
             </div>
+          </>
 
-            <input
-              type="color"
-              value={bgColor}
-              onChange={(e) => setBgColor(e.target.value)}
-            />
+        )}
 
+        {activeTab === "Shapes" && (
+          <div className="color-section">
+            <h3>QR Shapes Settings</h3>
+            <p>Customize QR dots and corner shapes.</p>
           </div>
+        )}
 
-        </div>
+        {activeTab === "Logo" && (
+          <div className="color-section">
+            <h3>QR Logo Settings</h3>
+            <p>Logo customization will appear here.</p>
+          </div>
+        )}
+
+        {activeTab === "Export & FX" && (
+          <div className="color-section">
+            <h3>Export & Effects</h3>
+            <p>Export and effects settings will appear here.</p>
+          </div>
+        )}
 
       </div>
 

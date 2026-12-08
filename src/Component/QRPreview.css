@@ -62,6 +62,7 @@
   padding: 22px;
   border-radius: 30px;
   box-shadow: 0 15px 35px #0f172a20;
+
 }
 
 .qr-image-box img {
@@ -86,7 +87,7 @@
 /* DOWNLOAD SECTION */
 
 .download-section {
-  padding: 25px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
   gap: 18px;

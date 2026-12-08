@@ -7,9 +7,8 @@
   border-radius: 28px;
   overflow: hidden;
   transition: 0.3s ease;
+  margin-bottom: 20px;
 }
-
-/* DARK THEME */
 
 .app-container.dark .input-card {
   background: #1e293b;
@@ -212,12 +211,12 @@
   }
 
   .quick-fill {
-    gap: 8px;
-    margin-top: 18px;
+    gap: 5px;
+    margin-top: 20px;
   }
 
   .quick-fill button {
     font-size: 12px;
-    padding: 9px 12px;
+    padding: 5px;
   }
 }
