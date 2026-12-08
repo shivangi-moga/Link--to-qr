@@ -88,7 +88,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .section-heading h3 span {
@@ -99,11 +99,9 @@
 }
 
 .section-heading small {
-  font-size: 13px;
+  font-size: 15px;
   white-space: nowrap;
 }
-
-/* INPUT BOX */
 
 .input-box {
   display: flex;
@@ -146,8 +144,6 @@
   color: #ef4444;
 }
 
-/* QUICK FILL */
-
 .quick-fill {
   display: flex;
   align-items: center;
@@ -157,15 +153,16 @@
 }
 
 .quick-fill span {
-  font-size: 14px;
+  font-size: 20px;
 }
 
 .quick-fill button {
+  width:500px;
   padding: 11px 17px;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 17px;
   transition: 0.3s ease;
 }
 
@@ -179,6 +176,13 @@
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 480px) {
+
+  .quick-fill button {
+    width: 200px;
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+
 
   .input-card {
     padding: 18px;
