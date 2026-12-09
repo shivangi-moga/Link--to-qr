@@ -86,6 +86,8 @@ function App() {
             qrColor={qrColor}
             bgColor={bgColor}
           />
+            
+
 
         </div>
 
