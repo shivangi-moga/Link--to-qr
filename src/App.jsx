@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
-
+import Frame from "./Pages/Frame.jsx";
 
 import Navbar from "./Component/Navbar";
 
@@ -87,8 +87,6 @@ function App() {
             bgColor={bgColor}
           />
             
-
-
         </div>
 
       </main>
