@@ -1,6 +1,4 @@
 
-/* GLOBAL CSS */
-
 * {
   margin: 0;
   padding: 0;
@@ -23,11 +21,11 @@ body {
 /* DARK THEME */
 
 .app-container.dark {
-  background: linear-gradient(
-    120deg,
-    #0f172a,
-    #172554,
-    #1e293b
+    background: linear-gradient(
+      120deg,
+      #0f172a,
+      #172554,
+      #1e293b
   );
   color: #ffffff;
 }

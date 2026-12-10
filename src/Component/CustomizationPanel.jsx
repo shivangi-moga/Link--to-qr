@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./customizationPanel.css";
+import Frame from "../Pages/Frame";
 
 function CustomizationPanel({
   qrColor,
