@@ -1,74 +1,50 @@
 
-import { useState } from "react";
-import "./Frame.css";
-
-function Frame({ qrImage }) {
-
-  const [selectedFrame, setSelectedFrame] = useState(1);
-
-  const frames = [
-  "/frame1.jpg",
-  "/frame2.jpg",
-  "/frame3.jpg",
-  "/frame4.jpg",
-  "/frame5.png",
-  "/frame6.png"
-];
+function Frame({ qrImage, frames, selectedFrame }) {
 
   return (
-    <div className="frame-section">
 
-      <h2>Choose Your Frame</h2>
+    <div className="frame-section mt-4">
 
-      <p>Select a frame for your QR Code</p>
+      <h3>Frame Preview</h3>
 
-      <div className="frame-list">
+      <div className="d-flex justify-content-center">
 
-        {frames.map((frame, index) => (
-
-          <div
-            className={`frame-option ${
-              selectedFrame === index + 1 ? "active-frame" : ""
-            }`}
-            key={index}
-            onClick={() => setSelectedFrame(index + 1)}
-          >
-
-            <img src={frame} alt={`Frame ${index + 1}`} />
-
-            <span>Frame {index + 1}</span>
-
-          </div>
-
-        ))}
-
-      </div>
-
-      <div className="frame-preview">
-
-        <h3>Frame Preview</h3>
-
-        <div className="qr-frame">
-
-          {qrImage && (
-            <img
-              src={qrImage}
-              className="frame-qr"
-              alt="QR Code"
-            />
-          )}
+        <div
+          className="position-relative"
+          style={{
+            width: "100%",
+            maxWidth: "400px"
+          }}
+        >
 
           <img
             src={frames[selectedFrame - 1]}
-            className="selected-frame"
+            className="img-fluid w-100"
             alt="Selected Frame"
           />
+
+          {qrImage && (
+
+            <img
+              src={qrImage}
+              className="position-absolute"
+              alt="QR Code"
+              style={{
+                width: "35%",
+                height: "auto",
+                left: "32.5%",
+                top: "35%"
+              }}
+            />
+
+          )}
 
         </div>
 
       </div>
 
     </div>
+
   );
 }
 

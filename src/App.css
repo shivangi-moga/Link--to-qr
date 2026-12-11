@@ -1,4 +1,6 @@
 
+/* GLOBAL CSS */
+
 * {
   margin: 0;
   padding: 0;
@@ -9,6 +11,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
+
 /* MAIN APP CONTAINER */
 
 .app-container {
@@ -18,17 +21,19 @@ body {
   transition: 0.3s ease;
 }
 
+
 /* DARK THEME */
 
 .app-container.dark {
-    background: linear-gradient(
-      120deg,
-      #0f172a,
-      #172554,
-      #1e293b
+  background: linear-gradient(
+    120deg,
+    #0f172a,
+    #172554,
+    #1e293b
   );
   color: #ffffff;
 }
+
 
 /* LIGHT THEME */
 
@@ -42,6 +47,7 @@ body {
   color: #172033;
 }
 
+
 /* MAIN LAYOUT */
 
 .main-layout {
@@ -54,6 +60,7 @@ body {
   align-items: stretch;
 }
 
+
 /* LEFT SECTION */
 
 .left-section {
@@ -63,12 +70,139 @@ body {
   min-width: 0;
 }
 
+
 /* RIGHT SECTION */
 
 .right-section {
   width: 100%;
   min-width: 0;
 }
+
+
+/* QR PREVIEW CARD */
+
+.preview-card {
+  width: 100%;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(30, 41, 59, 0.95);
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* LIGHT THEME PREVIEW */
+
+.app-container.light .preview-card {
+  background: #ffffff;
+  color: #172033;
+}
+
+
+/* PREVIEW HEADER */
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.preview-header h3 {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+
+/* READY BADGE */
+
+.ready-badge {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* PREVIEW AREA */
+
+.preview-area {
+  width: 100%;
+  text-align: center;
+}
+
+
+/* FRAMED QR */
+
+.framed-preview {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  position: relative;
+}
+
+.framed-preview > img {
+  display: block;
+}
+
+
+/* QR LINK */
+
+.qr-link {
+  color: inherit;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 12px;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+
+/* DOWNLOAD SECTION */
+
+.download-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+
+/* DOWNLOAD BUTTONS */
+
+.download-section button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg,
+    #6254f3,
+    #4938d8
+  );
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.download-section button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(98, 84, 243, 0.4);
+}
+
+.download-section button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 
 /* RESPONSIVE DESIGN */
 
@@ -84,6 +218,7 @@ body {
   }
 
 }
+
 
 /* MOBILE DESIGN */
 
@@ -104,6 +239,31 @@ body {
 
   .right-section {
     width: 100%;
+  }
+
+  .preview-card {
+    padding: 15px;
+  }
+
+  .preview-header h3 {
+    font-size: 17px;
+  }
+
+  .framed-preview {
+    max-width: 100%;
+  }
+
+  .download-section {
+    gap: 10px;
+  }
+
+  .download-section button {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .qr-link {
+    font-size: 12px;
   }
 
 }

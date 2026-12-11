@@ -1,10 +1,8 @@
 
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
-import Frame from "./Pages/Frame.jsx";
 
 import Navbar from "./Component/Navbar";
-
 import InputSection from "./Component/InputSection";
 import CustomizationPanel from "./Component/CustomizationPanel";
 import QRPreview from "./Component/QRPreview";
@@ -20,6 +18,17 @@ function App() {
   const [qrImage, setQrImage] = useState("");
   const [theme, setTheme] = useState("Dark");
 
+  const [selectedFrame, setSelectedFrame] = useState(1);
+
+  const frames = [
+    "/frame1.jpg",
+    "/frame2.jpg",
+    "/frame3.jpg",
+    "/frame4.jpg",
+    "/frame5.png",
+    "/frame6.png"
+  ];
+
   useEffect(() => {
 
     const generateQR = async () => {
@@ -30,12 +39,15 @@ function App() {
       }
 
       try {
+
         const image = await QRCode.toDataURL(link, {
           width: 300,
           margin: 2,
           color: {
             dark: qrColor,
-            light: bgMode === "Transparent" ? "#FFFFFF00" : bgColor
+            light: bgMode === "Transparent"
+              ? "#FFFFFF00"
+              : bgColor
           }
         });
 
@@ -44,6 +56,7 @@ function App() {
       } catch (error) {
         console.log("QR Error:", error);
       }
+
     };
 
     generateQR();
@@ -52,14 +65,15 @@ function App() {
 
   return (
 
-
     <div className={`app-container ${theme.toLowerCase()}`}>
-  <Navbar
-    theme={theme}
-    setTheme={setTheme}
-  />
 
-  <main className="main-layout">
+      <Navbar
+        theme={theme}
+        setTheme={setTheme}
+      />
+
+      <main className="main-layout">
+
         <div className="left-section">
 
           <InputSection
@@ -74,6 +88,9 @@ function App() {
             setBgColor={setBgColor}
             bgMode={bgMode}
             setBgMode={setBgMode}
+            frames={frames}
+            selectedFrame={selectedFrame}
+            setSelectedFrame={setSelectedFrame}
           />
 
         </div>
@@ -85,8 +102,10 @@ function App() {
             qrImage={qrImage}
             qrColor={qrColor}
             bgColor={bgColor}
+            frames={frames}
+            selectedFrame={selectedFrame}
           />
-            
+
         </div>
 
       </main>

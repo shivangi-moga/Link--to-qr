@@ -1,7 +1,6 @@
 
 import { useState } from "react";
 import "./customizationPanel.css";
-import Frame from "../Pages/Frame";
 
 function CustomizationPanel({
   qrColor,
@@ -9,7 +8,10 @@ function CustomizationPanel({
   bgColor,
   setBgColor,
   bgMode,
-  setBgMode
+  setBgMode,
+  frames,
+  selectedFrame,
+  setSelectedFrame
 }) {
 
   const [activeTab, setActiveTab] = useState("Colors & BG");
@@ -36,6 +38,8 @@ function CustomizationPanel({
 
     <div className="custom-card">
 
+      {/* TABS */}
+
       <div className="tabs">
 
         <button
@@ -60,19 +64,26 @@ function CustomizationPanel({
         </button>
 
         <button
-          className={activeTab === "Export & FX" ? "active-tab" : ""}
-          onClick={() => setActiveTab("Export & FX")}
+          className={activeTab === "Frames" ? "active-tab" : ""}
+          onClick={() => setActiveTab("Frames")}
         >
           Frames
         </button>
 
       </div>
 
+
+      {/* CUSTOMIZATION CONTENT */}
+
       <div className="custom-content">
+
+
+        {/* COLORS & BACKGROUND */}
 
         {activeTab === "Colors & BG" && (
 
           <>
+
             <div className="color-section">
 
               <h3>QR Dots Color & Gradient</h3>
@@ -85,7 +96,9 @@ function CustomizationPanel({
 
                     <button
                       key={color}
-                      className={`color-circle ${qrColor === color ? "selected" : ""}`}
+                      className={`color-circle ${
+                        qrColor === color ? "selected" : ""
+                      }`}
                       style={{ backgroundColor: color }}
                       onClick={() => setQrColor(color)}
                     />
@@ -103,6 +116,7 @@ function CustomizationPanel({
               </div>
 
             </div>
+
 
             <div className="color-section">
 
@@ -132,7 +146,9 @@ function CustomizationPanel({
 
                     <button
                       key={color}
-                      className={`color-circle ${bgColor === color ? "selected" : ""}`}
+                      className={`color-circle ${
+                        bgColor === color ? "selected" : ""
+                      }`}
                       style={{ backgroundColor: color }}
                       onClick={() => setBgColor(color)}
                     />
@@ -150,29 +166,88 @@ function CustomizationPanel({
               </div>
 
             </div>
+
           </>
 
         )}
 
+
+        {/* SHAPES */}
+
         {activeTab === "Shapes" && (
+
           <div className="color-section">
+
             <h3>QR Shapes Settings</h3>
+
             <p>Customize QR dots and corner shapes.</p>
+
           </div>
+
         )}
+
+
+        {/* LOGO */}
 
         {activeTab === "Logo" && (
+
           <div className="color-section">
+
             <h3>QR Logo Settings</h3>
+
             <p>Logo customization will appear here.</p>
+
           </div>
+
         )}
 
+
+        {/* FRAMES */}
+
         {activeTab === "Frames" && (
+
           <div className="color-section">
-            <h3>Export & Effects</h3>
-            <p>Export and effects settings will appear here.</p>
+
+            <h3>Choose Your Frame</h3>
+
+            <p>Select a frame for your QR Code.</p>
+
+            <div className="row g-2">
+
+              {frames.map((frame, index) => (
+
+                <div className="col-4 col-md-3" key={index}>
+
+                  <div
+                    className={`card p-2 h-100 ${
+                      selectedFrame === index + 1
+                        ? "border-primary border-3"
+                        : ""
+                    }`}
+                    onClick={() => setSelectedFrame(index + 1)}
+                    style={{ cursor: "pointer" }}
+                  >
+
+                    <img
+                      src={frame}
+                      className="img-fluid"
+                      alt={`Frame ${index + 1}`}
+                    />
+
+                    <p className="text-center mb-0 mt-2">
+                      Frame {index + 1}
+                    </p>
+
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
+
           </div>
+
         )}
 
       </div>
@@ -180,6 +255,7 @@ function CustomizationPanel({
     </div>
 
   );
+
 }
 
 export default CustomizationPanel;

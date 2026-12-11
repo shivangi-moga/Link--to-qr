@@ -1,80 +1,208 @@
-import "./QRPreview.css";
 
 import QRCode from "qrcode";
 
-function QRPreview({ link, qrImage, qrColor, bgColor }) {
+function QRPreview({
+  link,
+  qrImage,
+  qrColor,
+  bgColor,
+  frames,
+  selectedFrame
+}) {
 
-  const downloadPNG = () => {
+  // Load Image
+  const loadImage = (src) => {
 
-    if (!qrImage) return;
+    return new Promise((resolve, reject) => {
 
-    const a = document.createElement("a");
-    a.href = qrImage;
-    a.download = "QR-Code.png";
-    a.click();
+      const img = new Image();
+
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+
+    });
 
   };
 
+
+  // Download QR with Frame
+  const downloadPNG = async () => {
+
+    if (!qrImage || !frames?.[selectedFrame - 1]) {
+      alert("Please generate QR Code first");
+      return;
+    }
+
+    try {
+
+      const frame = await loadImage(
+        frames[selectedFrame - 1]
+      );
+
+      const qr = await loadImage(qrImage);
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = 800;
+
+      canvas.height =
+        800 * (frame.naturalHeight / frame.naturalWidth);
+
+      const ctx = canvas.getContext("2d");
+
+      const qrSize = canvas.width * 0.35;
+
+      ctx.drawImage(
+        frame,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      ctx.drawImage(
+        qr,
+        canvas.width * 0.325,
+        canvas.height * 0.35,
+        qrSize,
+        qrSize
+      );
+
+      const a = document.createElement("a");
+
+      a.download = "QR-Code-With-Frame.png";
+
+      a.href = canvas.toDataURL("image/png");
+
+      a.click();
+
+    } catch (error) {
+
+      console.log("Frame Download Error:", error);
+      alert("Unable to download QR Code");
+
+    }
+
+  };
+
+
+  // Download SVG
   const downloadSVG = async () => {
 
-    if (!link.trim()) return;
+    try {
 
-    const svg = await QRCode.toString(link, {
-      type: "svg",
-      width: 300,
-      margin: 2,
-      color: {
-        dark: qrColor,
-        light: bgColor
-      }
-    });
+      const svg = await QRCode.toString(link, {
 
-    const blob = new Blob([svg], {
-      type: "image/svg+xml"
-    });
+        type: "svg",
+        width: 300,
+        margin: 2,
 
-    const url = URL.createObjectURL(blob);
+        color: {
+          dark: qrColor,
+          light: bgColor
+        }
 
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "QR-Code.svg";
-    a.click();
+      });
 
-    URL.revokeObjectURL(url);
+      const blob = new Blob([svg], {
+        type: "image/svg+xml"
+      });
+
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+
+      a.href = url;
+      a.download = "QR-Code.svg";
+
+      a.click();
+
+      URL.revokeObjectURL(url);
+
+    } catch (error) {
+
+      console.log("SVG Error:", error);
+
+    }
 
   };
+
 
   return (
 
     <div className="preview-card">
 
+      {/* HEADER */}
+
       <div className="preview-header">
 
         <h3>LIVE QR PREVIEW</h3>
 
-        <span className="ready-badge">✓ Ready</span>
+        <span className="ready-badge">
+          ✓ Ready
+        </span>
 
       </div>
+
+
+      {/* SINGLE QR WITH FRAME */}
 
       <div className="preview-area">
 
-        {qrImage ? (
+        <div
+          className="framed-preview"
+          style={{
+            position: "relative",
+            width: "100%",
+            maxWidth: "400px",
+            margin: "auto"
+          }}
+        >
 
-          <div className="qr-image-box">
-            <img src={qrImage} alt="Generated QR Code" />
-          </div>
+          {qrImage && frames?.[selectedFrame - 1] && (
 
-        ) : (
+            <>
 
-          <p>Enter a link to generate QR Code</p>
+              {/* SELECTED FRAME */}
 
-        )}
+              <img
+                src={frames[selectedFrame - 1]}
+                alt="Selected QR Frame"
+                style={{
+                  width: "100%",
+                  display: "block"
+                }}
+              />
 
-        {qrImage && (
-          <p className="qr-link">{link}</p>
-        )}
+              {/* QR CODE */}
+
+              <img
+                src={qrImage}
+                alt="QR Code"
+                style={{
+                  position: "absolute",
+                  width: "35%",
+                  height: "auto",
+                  left: "32.5%",
+                  top: "35%"
+                }}
+              />
+
+            </>
+
+          )}
+
+        </div>
+
+        <p className="qr-link">
+          {link}
+        </p>
 
       </div>
+
+
+      {/* DOWNLOAD BUTTONS */}
 
       <div className="download-section">
 
@@ -89,7 +217,7 @@ function QRPreview({ link, qrImage, qrColor, bgColor }) {
         <button
           className="svg-button"
           onClick={downloadSVG}
-          disabled={!link.trim()}
+          disabled={!qrImage}
         >
           Download SVG
         </button>
@@ -99,6 +227,7 @@ function QRPreview({ link, qrImage, qrColor, bgColor }) {
     </div>
 
   );
+
 }
 
 export default QRPreview;
